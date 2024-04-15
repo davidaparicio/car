@@ -2,6 +2,12 @@ import unittest
 from app import create_app
 from datetime import datetime
 
+# ResourceWarning: Enable tracemalloc to get the object allocation traceback
+#import tracemalloc
+#tracemalloc.start()
+#snapshot = tracemalloc.take_snapshot()
+#for stat in snapshot.statistics('lineno'):
+#    print(stat)
 
 class FlaskTestCase(unittest.TestCase):
     def setUp(self):
@@ -65,7 +71,9 @@ class FlaskTestCase(unittest.TestCase):
 
         for file in static_files:
             response = self.client.get("/static/" + file)
-            print(type(response))  # Add this line for debugging
+            # _ = response.data  # Consume the data to ensure file is closed
+            response.close()  # Explicitly close the response, avoid ResourceWarning: unclosed file <_io.BufferedReader>
+            # print(type(response))  # To debug
             self.assertEqual(response.status_code, 200, f"Failed to find {file}")
 
     # def tearDown(self):
