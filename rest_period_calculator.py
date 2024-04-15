@@ -20,6 +20,10 @@ def calculate_rest_period(on_call_ends, office_start):
     required_rest = timedelta(hours=35 if is_weekend else 11)
     actual_rest = office_start - latest_end
 
+    # Convert timedelta to hours
+    required_rest_hours = required_rest.total_seconds() / 3600
+    actual_rest_hours = actual_rest.total_seconds() / 3600
+
     if actual_rest >= required_rest:
         return (
             True,
@@ -29,7 +33,7 @@ def calculate_rest_period(on_call_ends, office_start):
         new_start_time = latest_end + required_rest
         return (
             False,
-            f"Rest period is not respected. You should start at {new_start_time}.",
+            f"Rest period is not respected. You got {actual_rest_hours:.2f}h instead of {required_rest_hours:.0f}h. You should start at {new_start_time}.",
         )
 
 
